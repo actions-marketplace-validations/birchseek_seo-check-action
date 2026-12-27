@@ -18,8 +18,8 @@ accepted by the owner of the organization `birchseek`.
 
 ## Steps
 
-1. Build with the published checks: `npm install && npm run build && npm test`. Commit
-   `package-lock.json` and `dist/`.
+1. Check a fresh clone: `npm ci && npm run build && npm test`. `git status` must show no change in
+   `dist/`.
 2. Open https://github.com/birchseek/seo-check-action/releases/new. Accept the agreement at the first
    release, and select **Publish this Action to the GitHub Marketplace**.
 3. Choose the categories, set the tag `v1.0.0`, and publish.
