@@ -32,7 +32,7 @@ export function checkPost({ path, source }: Post, root: string, inputs: Inputs):
     .sort((a, b) => a.line - b.line || a.column - b.column);
 }
 
-/** Only a relative link to a file can be checked here. The site decides about all other addresses. */
+/** Only a relative address of a file can be checked here. The site decides about all other addresses. */
 function existsInRepository(href: string, folder: string): boolean | undefined {
   if (/^(?:\/|[a-z][a-z\d+.-]*:)/i.test(href) || !/\.(?:mdx?|png|jpe?g|webp|avif|gif|svg|pdf)$/i.test(href)) {
     return undefined;

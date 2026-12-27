@@ -22,7 +22,7 @@ const head = (title: string) =>
   `---\ntitle: ${title}\ndescription: Measure the room first. Then compare the depth, the height and the noise of the motor.\n---\n\n`;
 const FILES = {
   "README.md": "# Read me\n\n### Deep\n",
-  "blog/bad.md": `${head("Bad")}See [a](./gone.md), [b](./good.md) and [c](/about).\n\n### Deep | \\<b> @all\n\nIt grew 40% in 2025.\n`,
+  "blog/bad.md": `${head("Bad")}See [a](./gone.md), [b](./good.md) and [c](/about). ![d](./d.png) ![e](/e.png)\n\n### Deep | \\<b> @all\n\nIt grew 40% in 2025.\n`,
   "blog/good.md": `${head("Good")}Text.\n`,
   "blog/100%, a.mdx": `${head("Odd")}import A from "a";\n\n<img src={a} />\n`,
   "node_modules/x/post.md": `${head("X")}### Deep\n`,
@@ -81,11 +81,12 @@ test("a pull request", async (t) => {
   assert.deepEqual(requests, ["/repos/acme/site/pulls/7/files?per_page=100&page=1 Bearer secret"]);
   assert.deepEqual(lines, [
     '::error file=blog/bad.md,line=6,col=5,title=link-broken::The link to "./gone.md" goes to a page that does not exist.',
+    '::error file=blog/bad.md,line=6,col=53,title=link-broken::The image "./d.png" does not exist.',
     '::warning file=blog/bad.md,line=8,col=1,title=heading-order::"Deep | <b> @all" is an h3 after an h1. Use an h2.',
     '::warning file=blog/bad.md,line=10,col=1,title=figure-source::No source link for "It grew 40%25 in 2025."',
-    "Checked 1 post: 1 error, 2 warnings, 0 notices.",
+    "Checked 1 post: 2 errors, 2 warnings, 0 notices.",
   ]);
-  assert.equal(output, "errors=1\nwarnings=2\nnotices=0\n");
+  assert.equal(output, "errors=2\nwarnings=2\nnotices=0\n");
   assert.ok(summary.includes("| [8](https://github.com/acme/site/blob/abc/blog/bad.md?plain=1#L8) | warning |"));
   assert.ok(summary.includes('"Deep \\| &lt;b\\> &#64;all"'), summary);
 });

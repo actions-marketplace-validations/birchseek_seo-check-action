@@ -7370,6 +7370,13 @@ var import_node_fs3 = require("node:fs");
 var import_node_fs = require("node:fs");
 var import_node_path = require("node:path");
 
+// node_modules/@birchseek/checks/dist/document.js
+var UNKNOWN_SOURCE = "{...}";
+function position(source, offset) {
+  const before = source.slice(0, offset);
+  return { line: before.split("\n").length, column: offset - before.lastIndexOf("\n") };
+}
+
 // node_modules/@birchseek/checks/dist/figures.js
 var FIGURE = new RegExp([
   String.raw`\d[\d.,]*\s?(?:%|percent\b|per cent\b|percentage points?\b)`,
@@ -7381,7 +7388,7 @@ var FIGURE = new RegExp([
   String.raw`\b\d+ (?:out of|in) (?:every )?\d+\b`,
   String.raw`\b\d{1,3}(?:,\d{3})+\b`
 ].join("|"), "i");
-var EVIDENCE = /\b(?:according to|stud(?:y|ies)|surveys?|surveyed|reports?|reported|research(?:ers)?|benchmarks?)\b/i;
+var EVIDENCE = /\b(?:according to|stud(?:y|ies)|surveys?|surveyed|reported|reports? (?:by|from|found|says?|shows?|that)|research(?:ers)?|benchmarks?)\b/i;
 var INSTRUCTION = new Set("add call change check choose click configure copy create delete disable download enable enter export go import install launch log make move navigate open paste pick point press put remove rename replace restart run save select send set sign start stop switch test try turn type update upload use visit wait".split(" "));
 var STATEMENT = /* @__PURE__ */ new Set(["of", "results", "is", "are", "was", "were"]);
 function isInstruction(sentence) {
@@ -7762,6 +7769,14 @@ function isInternal(href, host) {
 }
 function checkLinks(document3, { site, exists }, report) {
   const host = siteHost(site);
+  document3.images.forEach(({ src, at }, index2) => {
+    if (!src || src === UNKNOWN_SOURCE || !isInternal(src, host) || exists?.(src) !== false)
+      return;
+    report("link-broken", `The image ${short(src)} does not exist.`, {
+      at,
+      target: { kind: "image", index: index2 }
+    });
+  });
   const anchors = document3.anchors && new Set(document3.anchors);
   document3.links.forEach(({ href, at }, index2) => {
     if (!isInternal(href, host))
@@ -7802,12 +7817,6 @@ function checkFigures({ blocks }, host, report) {
       });
     }
   });
-}
-
-// node_modules/@birchseek/checks/dist/document.js
-function position(source, offset) {
-  const before = source.slice(0, offset);
-  return { line: before.split("\n").length, column: offset - before.lastIndexOf("\n") };
 }
 
 // node_modules/mdast-util-to-string/lib/index.js
@@ -17229,13 +17238,15 @@ var Reader = class {
       case "paragraph":
         blocks.push(this.block(node2));
         break;
+      // Markdown has no way to leave the alt text out, so an empty one is a forgotten one. A
+      // decorative image can be an `<img alt="">`.
       case "image":
-        images.push({ src: node2.url, alt: node2.alt ?? "", at });
+        images.push({ src: node2.url, alt: node2.alt || null, at });
         break;
       case "imageReference":
         images.push({
           src: this.definitions.get(node2.identifier)?.url ?? "",
-          alt: node2.alt ?? "",
+          alt: node2.alt || null,
           at
         });
         break;
@@ -17274,7 +17285,7 @@ var Reader = class {
         const spread = [...attributes.keys()].some((key) => key.startsWith(SPREAD.repeat(3)));
         const src = attributes.get("src") ?? "";
         images.push({
-          src: src.includes(EXPRESSION) ? "{...}" : src,
+          src: src.includes(EXPRESSION) ? UNKNOWN_SOURCE : src,
           alt: attributes.get("alt") ?? (spread ? "" : null),
           at
         });

@@ -1,4 +1,4 @@
-@birchseek/checks 0.1.0 (MIT)
+@birchseek/checks 0.1.2 (MIT)
 
 MIT License
 

@@ -33,8 +33,8 @@ jobs:
 | `h1-multiple` | error | more than one main heading |
 | `heading-empty` | warning | a heading with no text |
 | `heading-order` | warning | a level that is left out, for example an h4 after an h2 |
-| `image-alt` | error | an `<img>` or `<Image>` with no alt text |
-| `link-broken` | error | a relative link to a file that is not in the repository, or a `#fragment` with no heading |
+| `image-alt` | error | an image with no alt text. `<img alt="">` marks a decorative one and passes |
+| `link-broken` | error | a relative link or image whose file is not in the repository, or a `#fragment` with no heading |
 | `figure-source` | warning | a figure in a paragraph with no link to another site and no footnote |
 
 Google publishes no pixel limits, so 600 and 990 are working figures. `figure-source` does not check
