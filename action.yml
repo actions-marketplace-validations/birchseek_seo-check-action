@@ -1,5 +1,5 @@
 name: SEO check for Markdown posts
-description: Checks the Markdown and MDX posts of a pull request for title width, description, headings, alt texts, links and figures with no source.
+description: "Checks Markdown and MDX posts in a pull request: title width, description, headings, alt texts, links and sources."
 author: BirchSeek
 branding:
   icon: search

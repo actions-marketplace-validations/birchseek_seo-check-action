@@ -7,7 +7,7 @@ accepted by the owner of the organization `birchseek`.
 | Field | Text |
 | --- | --- |
 | Name (`action.yml`) | SEO check for Markdown posts |
-| Description (`action.yml`) | Checks the Markdown and MDX posts of a pull request for title width, description, headings, alt texts, links and figures with no source. |
+| Description (`action.yml`) | Checks Markdown and MDX posts in a pull request: title width, description, headings, alt texts, links and sources. |
 | Icon and color (`action.yml`) | search, green |
 | Primary category | Code quality |
 | Secondary category | Continuous integration |
