@@ -1,0 +1,50 @@
+name: SEO check for Markdown posts
+description: Checks the Markdown and MDX posts of a pull request for title width, description, headings, alt texts, links and figures with no source.
+author: BirchSeek
+branding:
+  icon: search
+  color: green
+inputs:
+  paths:
+    description: The posts to check, as globs, one on each line. The default is each Markdown and MDX file that has frontmatter.
+    default: ""
+  exclude:
+    description: Files to leave out, as globs, one on each line.
+    default: ""
+  files:
+    description: "`changed` checks the files that the pull request changes. `all` checks each file. Without a pull request, all files are checked."
+    default: changed
+  fail-on:
+    description: "The lowest severity that fails the check: `error`, `warning`, `notice` or `never`."
+    default: error
+  rules:
+    description: "Other severities, one rule on each line: `figure-source: off`."
+    default: ""
+  title-suffix:
+    description: "Text that your site adds to each title, for example ` | Acme`. It counts toward the width."
+    default: ""
+  title-is-h1:
+    description: "`true` when your site prints the frontmatter title as the h1, `false` when it does not. Empty when you do not know."
+    default: ""
+  title-fields:
+    description: The frontmatter fields that can have the title, best first, one on each line.
+    default: ""
+  description-fields:
+    description: The frontmatter fields that can have the description, best first, one on each line.
+    default: ""
+  site:
+    description: The address of your site. A link to it is not a source.
+    default: ""
+  token:
+    description: Reads the list of changed files.
+    default: ${{ github.token }}
+outputs:
+  errors:
+    description: The number of errors.
+  warnings:
+    description: The number of warnings.
+  notices:
+    description: The number of notices.
+runs:
+  using: node24
+  main: dist/index.cjs

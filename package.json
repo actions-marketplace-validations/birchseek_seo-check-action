@@ -1,0 +1,20 @@
+{
+  "name": "seo-check-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Checks the Markdown and MDX posts of a pull request.",
+  "repository": "github:birchseek/seo-check-action",
+  "license": "MIT",
+  "author": "BirchSeek <contact@birchseek.com> (https://birchseek.com)",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node24 --format=cjs --legal-comments=eof --outfile=dist/index.cjs",
+    "test": "tsc && node --test"
+  },
+  "devDependencies": {
+    "@birchseek/checks": "^0.1.0",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}
