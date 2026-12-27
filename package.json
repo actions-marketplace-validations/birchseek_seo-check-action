@@ -8,7 +8,7 @@
   "author": "BirchSeek <contact@birchseek.com> (https://birchseek.com)",
   "type": "module",
   "scripts": {
-    "build": "esbuild src/index.ts --bundle --platform=node --target=node24 --format=cjs --legal-comments=eof --outfile=dist/index.cjs",
+    "build": "node build.mjs",
     "test": "tsc && node --test"
   },
   "devDependencies": {
